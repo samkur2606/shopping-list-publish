@@ -1,4 +1,4 @@
-const CACHE="shopping-list-test-348ecdafb556000594716208846741fb58ed71f0-0.1.0-test.17", SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./assets/index-C9c2KOb7.css","./assets/index-C_2q86Fw.js","./assets/index-DgvX7Flt.js"], RELEASE_VERSION="0.1.0-test.17";
+const CACHE="shopping-list-test-0e24c4b47ccebf46e70a381e112536cccb18b9bd-0.1.0-test.18", SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./assets/index-9uSiyfdB.js","./assets/index-C9c2KOb7.css","./assets/index-DgvX7Flt.js"], RELEASE_VERSION="0.1.0-test.18";
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
 self.addEventListener("message",e=>{if(e.data==="ACTIVATE_UPDATE")e.waitUntil(self.skipWaiting());else if(e.data==="GET_RELEASE_VERSION")e.ports[0]?.postMessage({version:RELEASE_VERSION});});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("shopping-list-test-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
