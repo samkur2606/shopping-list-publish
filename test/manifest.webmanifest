@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Shopping List Test",
-  "short_name": "Shopping Test",
-  "lang": "de",
+  "name": "Shopping List",
+  "short_name": "Shopping List",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
