@@ -1,6 +1,6 @@
-const CACHE="shopping-list-test-2af9589316ff9b3fa12e26cb71112a7f8e8ce09a-0.1.0-test.10", SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./assets/index-CjW3Xtea.css","./assets/index-DgvX7Flt.js","./assets/index-ZLVCB-bH.js"];
+const CACHE="shopping-list-test-34990fbbc018f17d2561c13b3026b0745760ff22-0.1.0-test.12", SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./assets/index-BJBMJh4X.js","./assets/index-CIGdWhdF.css","./assets/index-DgvX7Flt.js"], RELEASE_VERSION="0.1.0-test.12";
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
-self.addEventListener("message",e=>{if(e.data==="ACTIVATE_UPDATE")self.skipWaiting();});
+self.addEventListener("message",e=>{if(e.data==="ACTIVATE_UPDATE")e.waitUntil(self.skipWaiting());else if(e.data==="GET_RELEASE_VERSION")e.ports[0]?.postMessage({version:RELEASE_VERSION});});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("shopping-list-test-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url),scope=new URL(self.registration.scope);if(e.request.method!=="GET"||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname)||(false&&u.pathname.startsWith(scope.pathname+"test/")))return;
 if(e.request.mode==="navigate"){e.respondWith(caches.open(CACHE).then(async c=>(await c.match("./index.html"))||fetch(e.request)));return;}
