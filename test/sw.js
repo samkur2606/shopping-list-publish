@@ -1,0 +1,7 @@
+const CACHE="shopping-list-test-707389c92523be7a9c858c272ea871df69778820-0.1.0-test.6", SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./assets/index-CTD4MUb4.js","./assets/index-DgvX7Flt.js","./assets/index-LqhOU33A.css"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
+self.addEventListener("message",e=>{if(e.data==="ACTIVATE_UPDATE")self.skipWaiting();});
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("shopping-list-test-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url),scope=new URL(self.registration.scope);if(e.request.method!=="GET"||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname)||(false&&u.pathname.startsWith(scope.pathname+"test/")))return;
+if(e.request.mode==="navigate"){e.respondWith(caches.open(CACHE).then(async c=>(await c.match("./index.html"))||fetch(e.request)));return;}
+e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const res=await fetch(e.request);if(res.ok)await c.put(e.request,res.clone());return res;}));});
