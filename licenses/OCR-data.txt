@@ -1,0 +1,1 @@
+German and English Tesseract language data from @tesseract.js-data/deu and @tesseract.js-data/eng 1.0.0; upstream https://github.com/tesseract-ocr/tessdata_best, Apache-2.0.
